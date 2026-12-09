@@ -14,3 +14,5 @@ SELECT
     COUNT(*) AS postings
 FROM dev.default_staging.stg_job_postings
 GROUP BY search_term
+
+DROP SCHEMA dev.default_staging CASCADE;
