@@ -27,3 +27,11 @@ SELECT
 FROM 
   dev.staging.stg_job_postings
 WHERE job_salary IS NOT NULL;
+
+--Intermediate tests
+SELECT COUNT(*)
+FROM dev.intermediate.int_skill_observations;
+
+-- Marts tests
+SELECT COUNT(*) AS rows, COUNT(DISTINCT job_id) AS jobs
+FROM dev.marts.fct_job_postings;
