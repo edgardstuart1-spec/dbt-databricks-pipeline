@@ -35,3 +35,25 @@ FROM dev.intermediate.int_skill_observations;
 -- Marts tests
 SELECT COUNT(*) AS rows, COUNT(DISTINCT job_id) AS jobs
 FROM dev.marts.fct_job_postings;
+
+--Analysis tests
+SELECT
+    search_term,
+    COUNT(*) AS postings
+FROM `dev`.`staging`.`stg_job_postings`
+WHERE search_term = 'Data Engineer'
+GROUP BY search_term
+UNION ALL
+SELECT
+    search_term,
+    COUNT(*) AS postings
+FROM `dev`.`staging`.`stg_job_postings`
+WHERE search_term = 'Data Analyst'
+GROUP BY search_term
+UNION ALL
+SELECT
+    search_term,
+    COUNT(*) AS postings
+FROM `dev`.`staging`.`stg_job_postings`
+WHERE search_term = 'Data Scientist'
+GROUP BY search_term;
