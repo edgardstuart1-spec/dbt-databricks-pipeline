@@ -70,3 +70,38 @@ FROM dev.staging.stg_job_postings
 WHERE salary_period = 'year'
   AND COALESCE(salary_max, salary_min) >= 1000000
   AND salary_currency = 'USD';
+
+SELECT
+  searched_at
+FROM
+  dev.staging.stg_job_postings
+ORDER BY searched_at;
+
+SELECT *
+  -- job_id,
+  -- job_title,
+  -- salary_min,
+  -- salary_max,
+  -- dbt_valid_from,
+  -- dbt_valid_to
+FROM
+  dev.snapshots.job_postings_snapshot
+-- WHERE dbt_valid_to IS NOT NULL
+WHERE job_id = '11ea4e57e124886fa823d8281d684a9a';
+
+SELECT *
+FROM
+  dev.snapshots.job_postings_snapshot
+WHERE dbt_valid_to IS NOT NULL;
+
+SELECT 
+  company_name,
+  COUNT(DISTINCT job_id) AS jobs_changed
+FROM 
+  dev.snapshots.job_postings_snapshot
+WHERE dbt_valid_to IS NOT NULL
+GROUP BY company_name
+ORDER BY jobs_changed DESC;
+
+SELECT COUNT(*)
+FROM dev.snapshots.job_postings_snapshot;
